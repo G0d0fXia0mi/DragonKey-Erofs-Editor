@@ -233,6 +233,20 @@ When the image is inside `super.img`, only that partition is rewritten; the othe
 - **Super partitions** – open the partition list again
 - **Convert sparse → raw** / **Convert raw → sparse**
 
+## Credits
+
+This tool would not exist without these projects:
+
+- **[erofs-utils](https://github.com/erofs/erofs-utils)** — by Gao Xiang and the EROFS contributors.
+  The on-disk format, the compressed-data map logic and the image layout in this tool are ported from erofs-utils to Qt C++.
+- **[LZ4](https://github.com/lz4/lz4)** — by Yann Collet.
+  LZ4 and LZ4HC compression/decompression (BSD-2-Clause).
+- **[Qt](https://www.qt.io/)** — by The Qt Company and the Qt Project.
+  GUI and core framework (LGPLv3, dynamically linked).
+- **Android sparse image and liblp (super.img) formats** — from the Android Open Source Project.
+
+Thank you to all of them.
+
 ## License
 
-Third-party licenses (Qt — LGPLv3, LZ4 — BSD-2-Clause) are in the `LICENSES/` folder of each download.
+Third-party licenses (erofs-utils — GPL-2.0-or-later / Apache-2.0, LZ4 — BSD-2-Clause, Qt — LGPLv3) are in the `LICENSES/` folder of each download.
