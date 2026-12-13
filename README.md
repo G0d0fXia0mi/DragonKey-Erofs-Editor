@@ -10,8 +10,8 @@ Get the files from the [Releases](../../releases/latest) page.
 
 | File | For |
 |---|---|
-| `erofs-qt-windows-gui.zip` | Windows GUI tool (tree view, hex/text editor, progress) |
-| `erofs-qt-linux-x86_64.tar.gz` | Linux command-line tool (64-bit) |
+| `erofs-editor-window-x86-gui.zip` | Windows GUI tool (tree view, hex/text editor, progress) |
+| `erofs-editor-linux-x86_64.tar.gz` | Linux command-line tool (64-bit) |
 
 ---
 
@@ -25,7 +25,7 @@ Get the files from the [Releases](../../releases/latest) page.
 ### Install
 
 ```bash
-tar xzf erofs-qt-linux-x86_64.tar.gz
+tar xzf erofs-editor-linux-x86_64.tar.gz
 cd erofs-qt-linux-x86_64
 chmod +x erofs-qt
 ./erofs-qt --help
@@ -162,7 +162,7 @@ erofs-qt sparse    super_raw.img super_sparse.img -B 4096       # (img2simg)
 
 ## Windows GUI
 
-Unzip `erofs-qt-windows-gui.zip` and run `erofs-qt-gui.exe`. Keep the DLLs in the same folder.
+Unzip `erofs-editor-window-x86-gui.zip` and run `erofs-qt-gui.exe`. Keep the DLLs in the same folder.
 
 - **File → Open**: `.img`, sparse images, super.img (you will be asked to pick a partition)
 - Right-click in the tree or list view: Extract, Replace, Delete, Add, Hex/Text editor
