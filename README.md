@@ -160,14 +160,78 @@ erofs-qt sparse    super_raw.img super_sparse.img -B 4096       # (img2simg)
 
 ---
 
-## Windows GUI
+## Windows GUI usage
 
-Unzip `erofs-editor-window-x86-gui.zip` and run `erofs-qt-gui.exe`. Keep the DLLs in the same folder.
+![Main window](screenshots/02-browse.png)
 
-- **File → Open**: `.img`, sparse images, super.img (you will be asked to pick a partition)
-- Right-click in the tree or list view: Extract, Replace, Delete, Add, Hex/Text editor
-- **Tools**: Super partitions, Convert sparse ↔ raw
-- **File → Save as**: choose raw or sparse output
+### Install
+Unzip `erofs-editor-window-x86-gui.zip` and run `erofs-qt-gui.exe`. Keep the DLLs in the same folder. No Qt install needed.
+
+### 1. Open an image
+Click **Open image** and choose a `.img` file. Raw EROFS, sparse images and `super.img` are all supported.
+
+When you open a `super.img`, the **Super partitions** window lists every partition with its group, size and filesystem:
+
+![Super partitions](screenshots/01-super-partitions.png)
+
+- **Open** – open the selected EROFS partition for browsing and editing
+- **Export raw .img...** – save the partition as a raw image (like `lpunpack`)
+- **Export sparse .img...** – save the partition as a sparse image
+
+Empty slot partitions (`_b`) are greyed out.
+
+### 2. Browse
+- The folder tree is on the left; the file list on the right shows size, type, permissions, owner and date.
+- Type a path in the address bar, or use the **↑** button to go up.
+- Use **Filter names...** to search the current folder.
+- The status bar shows the source file, partition, format (`[sparse]`), block count, compression and file count.
+
+### 3. Edit files
+| Toolbar button | What it does |
+|---|---|
+| **Extract all** | Extract the whole image to a folder (with `.erofs-meta`) |
+| **Extract selected** | Extract only the selected files/folders |
+| **Add files** | Add files or folders into the current folder |
+| **Replace file** | Replace a file's content with another file (owner, mode and SELinux label are kept) |
+| **Hex view / edit** | Open the file editor |
+| **Delete** | Delete the selected files/folders |
+| **Create image from folder** | Build a new EROFS image from a folder |
+
+Right-click in the tree or list for the same actions.
+
+### 4. File editor (Hex and Text)
+
+![File editor](screenshots/03-file-editor.png)
+
+- **Text** tab – edit text files such as `build.prop`. Encoding (UTF-8 / Latin-1) and line endings are kept.
+- **Hex** tab – select bytes with the mouse or Shift+arrows, then:
+  - **Fill selection** (Ctrl+Shift+F) – fill with `00` or any byte
+  - **Write hex** (Ctrl+I) – type new hex bytes, e.g. `DE AD BE EF`
+  - **Delete** key – fill the selection with `00`
+  - **Go to**, **Select range** (Ctrl+L), **Find** (hex like `7F 45 4C 46` or `"text"`), **Undo**
+- **Replace whole file** / **Write file at cursor** – use bytes from another file
+- **Save copy as** – save the edited file to your PC
+- Click **Apply changes** to keep the edit. The title shows `*` while there are unsaved changes.
+
+### 5. Save (rebuild image)
+Click **Save (rebuild image)**:
+
+![Rebuild image](screenshots/04-rebuild.png)
+
+- **Compression** – LZ4HC (best for Android), LZ4, or none; level 1–12
+- **Block size** – keep 4096 for Android
+- **Drop sub-second timestamps** – slightly smaller image
+- **Output file format** – same as source, raw or sparse
+
+When the image is inside `super.img`, only that partition is rewritten; the other partitions and LP metadata stay the same. Progress is shown and can be cancelled:
+
+![Rebuilding](screenshots/05-progress.png)
+
+> The rebuilt partition must fit in the space reserved in `super.img`. If it is too large you get an error and your edits stay open, so you can remove something and try again.
+
+### Tools menu
+- **Super partitions** – open the partition list again
+- **Convert sparse → raw** / **Convert raw → sparse**
 
 ## License
 
