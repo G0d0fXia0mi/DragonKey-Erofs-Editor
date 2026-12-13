@@ -42,6 +42,20 @@ erofs-qt --help
 
 > Keep `erofs-qt` and `lib/` together. If you copy `erofs-qt` alone, it will fail to find `libQt5Core.so.5`.
 
+### Example session
+
+Image info and the partition list of a sparse `super.img`:
+
+![info and lpinfo](screenshots/linux-01-info-lpinfo.png)
+
+List, read and extract a partition inside `super.img`:
+
+![ls, cat and extract](screenshots/linux-02-ls-cat-extract.png)
+
+Replace and add files directly inside `super.img`, verify, export a partition and convert sparse to raw:
+
+![replace, add, verify, lpextract, unsparse](screenshots/linux-03-edit-super.png)
+
 ### Read
 
 ```bash
